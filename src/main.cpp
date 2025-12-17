@@ -2,12 +2,14 @@
 #include <WiFi.h>
 #include <Firebase_ESP_Client.h>
 #include <time.h>
-#include "secrets.h"
+#include "config.h"
 
+// Define Firebase Data object
 FirebaseData fbdo;
 FirebaseAuth auth;
 FirebaseConfig config;
 
+// Variable to store last lamp status
 int lastStatus = -1;
 String wifiStatus = "";
 
@@ -20,14 +22,14 @@ void setup()
 
   // Connect WIFI
   WiFi.begin(WIFI_SSID, WIFI_PASS);
-  Serial.print("Menghubungkan ke WiFi ");
+  Serial.print("Menghubungkan ke WiFi");
   while (WiFi.status() != WL_CONNECTED)
   {
     Serial.print(".");
     delay(1000);
   }
-  wifiStatus = "Terhubung ke WiFi: " + String(WIFI_SSID) + " dengan IP: " + WiFi.localIP().toString();
   Serial.println("");
+  wifiStatus = "Terhubung ke WiFi: " + String(WIFI_SSID) + " dengan IP: " + WiFi.localIP().toString();
   Serial.println(wifiStatus);
 
   // Initialization Firebase
@@ -35,8 +37,8 @@ void setup()
   config.database_url = FIREBASE_URL;
 
   // Auth Firebase
-  auth.user.email = AUTH_EMAIL;
-  auth.user.password = AUTH_PASSWORD;
+  auth.user.email = AUTH_EMAIL;       // Optional
+  auth.user.password = AUTH_PASSWORD; // Optional
 
   // Connect Firebase
   Firebase.begin(&config, &auth);
